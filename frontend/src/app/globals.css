@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 25% 98%;
+    --foreground: 250 25% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 250 25% 10%;
+    --border: 240 15% 88%;
+    --input: 240 15% 88%;
+    --ring: 262 83% 58%;
+    --primary: 262 83% 58%;
+    --primary-foreground: 0 0% 100%;
+    --muted: 240 15% 95%;
+    --muted-foreground: 240 8% 46%;
+    --accent: 189 94% 43%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --radius: 0.75rem;
+
+    /* Hero/About section override tokens — orange/white per design system */
+    --hero-bg: 0 0% 100%;
+    --hero-accent: 20 90% 55%;
+  }
+
+  .dark {
+    --background: 250 30% 7%;
+    --foreground: 240 15% 96%;
+    --card: 250 25% 10%;
+    --card-foreground: 240 15% 96%;
+    --border: 250 15% 20%;
+    --input: 250 15% 20%;
+    --ring: 262 83% 65%;
+    --primary: 262 83% 65%;
+    --primary-foreground: 250 30% 7%;
+    --muted: 250 20% 14%;
+    --muted-foreground: 240 8% 65%;
+    --accent: 189 94% 55%;
+    --accent-foreground: 250 30% 7%;
+    --destructive: 0 72% 58%;
+    --destructive-foreground: 0 0% 100%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  ::selection {
+    @apply bg-primary-400/30;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+}
+
+@layer utilities {
+  .text-gradient-ai {
+    @apply bg-gradient-to-r from-primary-500 via-accent-cyan to-accent-emerald bg-clip-text text-transparent;
+  }
+
+  .skeleton {
+    @apply relative overflow-hidden bg-muted before:absolute before:inset-0 before:-translate-x-full before:animate-shimmer before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
